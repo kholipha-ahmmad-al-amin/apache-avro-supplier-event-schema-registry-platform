@@ -1,0 +1,2 @@
+CREATE TABLE supplier_avro_schema_releases (schema_id VARCHAR(100) PRIMARY KEY, state VARCHAR(32) NOT NULL, record_name VARCHAR(100) NOT NULL);
+CREATE TABLE supplier_avro_schema_audits (id UUID PRIMARY KEY, schema_id VARCHAR(100) NOT NULL REFERENCES supplier_avro_schema_releases(schema_id), action VARCHAR(80) NOT NULL, actor_role VARCHAR(80) NOT NULL, occurred_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP);
